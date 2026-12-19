@@ -1,0 +1,12 @@
+{
+    "uiExportFolderPath": "C:\\Users\\Maciej\\Desktop\\esp32\\BikeComputer_main\\UI",
+    "projectExportFolderPath": "C:\\Users\\Maciej\\Desktop\\esp32\\BikeComputer_main",
+    "drive_stdio": "-",
+    "drive_stdio_path": "",
+    "drive_posix": "-",
+    "drive_posix_path": "",
+    "drive_win32": "-",
+    "drive_win32_path": "",
+    "drive_fatfs": "-",
+    "drive_fatfs_path": ""
+}

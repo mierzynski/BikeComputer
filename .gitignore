@@ -1,0 +1,23 @@
+# Backup files
+backup/
+
+# Arduino build artifacts
+*.hex
+*.elf
+*.map
+*.bin
+
+# ESP-IDF
+build/
+sdkconfig
+sdkconfig.old
+
+# PlatformIO (jeśli nie używasz)
+.pio/
+
+# IDE
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
