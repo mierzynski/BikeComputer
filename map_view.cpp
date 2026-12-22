@@ -18,6 +18,7 @@ static float cur_x = 0, cur_y = 0;
 static float heading = 0;       // kurs w radianach, 0 = północ, rosnąco zgodnie z zegarem
 static bool heading_init = false;
 static uint32_t last_ms = 0;
+static uint32_t draw_us = 0, segs = 0;
 
 static void pos_at(float d, float &x, float &y) {
   if (d >= total_len) d = total_len - 0.01f;
@@ -87,8 +88,21 @@ static void draw_cb(lv_event_t *e) {
   // for (int i = 0; i < ROUTE_N - 1; i++)
   //   if (seg_vis[i]) lv_draw_line(ctx, &glow, &sp[i], &sp[i + 1]);
 
-  for (int i = 0; i < ROUTE_N - 1; i++)
-    if (seg_vis[i]) lv_draw_line(ctx, &line, &sp[i], &sp[i + 1]);
+  // for (int i = 0; i < ROUTE_N - 1; i++)
+  //   if (seg_vis[i]) lv_draw_line(ctx, &line, &sp[i], &sp[i + 1]);
+
+  uint32_t t0 = micros();
+  uint32_t drawn = 0;
+
+  for (int i = 0; i < ROUTE_N - 1; i++) {
+    if (seg_vis[i]) {
+      lv_draw_line(ctx, &line, &sp[i], &sp[i + 1]);
+      drawn++;
+    }
+  }
+
+  draw_us += micros() - t0;
+  segs += drawn;
 
   lv_draw_rect_dsc_t rd;
   lv_draw_rect_dsc_init(&rd);
@@ -120,6 +134,13 @@ static void timer_cb(lv_timer_t *) {
   while (diff > M_PI) diff -= 2 * M_PI;
   while (diff < -M_PI) diff += 2 * M_PI;
   heading += diff * (1.0f - expf(-dt / HEADING_TAU));
+  
+  static uint32_t tick = 0;
+  if (++tick == 120) {
+    Serial.printf("linie: %.1f ms/klatka, odcinkow rysowanych: %u/klatka\n",
+                  draw_us / 120000.0f, (unsigned)(segs / 120));
+    draw_us = 0; segs = 0; tick = 0;
+  }
 
   lv_obj_invalidate(view);
 }
